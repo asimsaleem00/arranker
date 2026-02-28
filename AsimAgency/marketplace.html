@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html>
+<head><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"
+     crossorigin="anonymous"></script>
+    <title>Marketplace | Asim Agency</title>
+    <link rel="stylesheet" href="style.css">
+</head><link rel="icon" type="image/png" href="favicon.png">
+<body>
+
+<nav>
+    <a href="index.html">Home</a>
+    <a href="services.html">Services</a>
+    <a href="marketplace.html">Marketplace</a>
+    <a href="contact.html">Contact</a>
+</nav>
+
+<div class="section">
+    <h2>Freelancer Marketplace 🚀</h2>
+
+    <!-- CREATE GIG FORM -->
+    <div class="create-gig">
+        <h3>Create Your Gig</h3>
+
+        <input type="text" id="gigTitle" placeholder="Gig Title">
+        <input type="text" id="gigPrice" placeholder="Starting Price ($)">
+        <input type="text" id="gigImage" placeholder="Image URL (paste image link)">
+        <textarea id="gigDesc" placeholder="Gig Description"></textarea>
+        <button onclick="addGig()">Create Gig</button>
+    </div>
+
+    <!-- GIG LIST -->
+    <div class="gig-grid" id="gigContainer"></div>
+
+</div>
+
+<script>
+
+let gigs = JSON.parse(localStorage.getItem("gigs")) || [];
+
+function displayGigs() {
+    let container = document.getElementById("gigContainer");
+    container.innerHTML = "";
+
+    gigs.forEach((gig, index) => {
+        container.innerHTML += `
+            <div class="gig-card">
+                <img src="${gig.image}">
+                <h3>${gig.title}</h3>
+                <p>${gig.desc}</p>
+                <span class="price">$${gig.price}</span>
+                <button onclick="deleteGig(${index})">Delete</button>
+            </div>
+        `;
+    });
+}
+
+function addGig() {
+    let title = document.getElementById("gigTitle").value;
+    let price = document.getElementById("gigPrice").value;
+    let image = document.getElementById("gigImage").value;
+    let desc = document.getElementById("gigDesc").value;
+
+    if(title === "" || price === "" || image === "" || desc === "") {
+        alert("Fill all fields");
+        return;
+    }
+
+    gigs.push({ title, price, image, desc });
+    localStorage.setItem("gigs", JSON.stringify(gigs));
+
+    displayGigs();
+}
+
+function deleteGig(index) {
+    gigs.splice(index, 1);
+    localStorage.setItem("gigs", JSON.stringify(gigs));
+    displayGigs();
+}
+
+displayGigs();
+
+</script>
+
+</body>
+</html>

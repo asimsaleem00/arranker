@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Payment Success</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="success-box">
+<h2>Payment Successful 🎉</h2>
+<p>Your Premium Access is being activated.</p>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js"></script>
+
+<script>
+const firebaseConfig = {
+  apiKey: "YOUR_KEY",
+  authDomain: "YOUR_DOMAIN",
+  projectId: "YOUR_ID",
+  appId: "YOUR_APP_ID"
+};
+
+firebase.initializeApp(firebaseConfig);
+const auth = firebase.auth();
+const db = firebase.firestore();
+
+auth.onAuthStateChanged(function(user){
+  if(user){
+    db.collection("users").doc(user.uid).set({
+      premium:true
+    },{merge:true});
+
+    setTimeout(()=>{
+      window.location.href="dashboard.html";
+    },3000);
+  }
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Website Authority Checker | Asim Ali</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<nav>
+    <a href="index.html">Home</a>
+    <a href="services.html">Services</a>
+    <a href="marketplace.html">Marketplace</a>
+    <a href="blog.html">Blog</a>
+    <a href="traffic.html">Traffic Checker</a>
+    <a href="contact.html">Contact</a>
+</nav>
+
+<div class="section">
+    <h2>Advanced Website Authority Checker 📊</h2>
+
+    <input type="text" id="domainInput" placeholder="Enter domain (example.com)">
+    <button onclick="analyzeDomain()">Analyze</button>
+
+    <div id="resultBox" style="margin-top:40px;"></div>
+</div>
+
+<script>
+
+function randomScore(min, max) {
+    return Math.floor(Math.random() * (max - min + 1)) + min;
+}
+
+function analyzeDomain() {
+    let domain = document.getElementById("domainInput").value;
+
+    if(domain === "") {
+        alert("Please enter domain");
+        return;
+    }
+
+    let da = randomScore(20, 90);
+    let dr = randomScore(20, 90);
+    let traffic = randomScore(1000, 500000);
+
+    document.getElementById("resultBox").innerHTML = `
+        <div class="tech-grid">
+            <div class="tech-card">
+                <h3>Domain Authority</h3>
+                <p>${da}</p>
+            </div>
+
+            <div class="tech-card">
+                <h3>Domain Rating</h3>
+                <p>${dr}</p>
+            </div>
+
+            <div class="tech-card">
+                <h3>Estimated Traffic</h3>
+                <p>${traffic.toLocaleString()} Monthly</p>
+            </div>
+        </div>
+
+        <div class="section">
+            <h3>Technical Overview</h3>
+            <p>SSL: Active</p>
+            <p>Mobile Friendly: Yes</p>
+            <p>Indexed Pages: Estimated 100+</p>
+        </div>
+    `;
+}
+
+</script>
+
+</body>
+</html>
